@@ -72,6 +72,17 @@ The binary passed header, partition, and string checks:
 
 **This binary has not yet been tested on physical hardware.**
 
+
+## Standalone xTxIxSxM Edition
+
+A separate locked edition lives in [`standalone-xTxIxSxM/`](standalone-xTxIxSxM/README.md). It keeps one splash-matched blood-red / ember / bone-white palette, shows the hooded possum boot splash, and brands the Home header `xTxIxSxM`. It has no Settings theme switcher.
+
+![Standalone xTxIxSxM preview](standalone-xTxIxSxM/images/preview_awokxdag_xTxIxSxM.png)
+
+- Details: [`standalone-xTxIxSxM/README.md`](standalone-xTxIxSxM/README.md)
+- Firmware: [`standalone-xTxIxSxM/firmware/AWOKxDAG_1.7.9_DualC5_Touch_xTxIxSxM_merged_0x0.bin`](standalone-xTxIxSxM/firmware/AWOKxDAG_1.7.9_DualC5_Touch_xTxIxSxM_merged_0x0.bin)
+- SHA-256: `0bf05acbf351de3ba177d821285df84b034aa265863abe2f9c02c555c44cfe50`
+
 ## Credit
 
 Upstream project: [dagnazty/awokxdag](https://github.com/dagnazty/awokxdag), version 1.7.9, by dag nazty. Licensed under the MIT License; see [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
