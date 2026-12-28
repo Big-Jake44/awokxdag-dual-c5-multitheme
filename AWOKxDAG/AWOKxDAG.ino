@@ -986,18 +986,17 @@ enum HomeAction {
 struct HomeTile {
   const char* label;
   const char* detail;
-  uint16_t color;
   HomeAction action;
 };
 const HomeTile kHomeTiles[] = {
-    {"Recon", "Scan Wi-Fi, BLE, RF, LAN", kAccent, kHomeRecon},
-    {"Attacks", "Active RF - authorized use", kBad, kHomeAttacks},
-    {"Monitor", "Detectors & forensics", kAccent, kHomeMonitor},
-    {"GPS", "Fix, wardrive, link modes", kAccent, kHomeGps},
-    {"Files", "Browse & send SD captures", kAccent, kHomeFiles},
-    {"Settings", "Display, GPS, behavior", kAccent, kHomeSettings},
-    {"Status", "Device health & radios", kAccent, kHomeStatus},
-    {"About", "Version & authorized use", kAccent, kHomeAbout},
+    {"Recon", "Scan Wi-Fi, BLE, RF, LAN", kHomeRecon},
+    {"Attacks", "Active RF - authorized use", kHomeAttacks},
+    {"Monitor", "Detectors & forensics", kHomeMonitor},
+    {"GPS", "Fix, wardrive, link modes", kHomeGps},
+    {"Files", "Browse & send SD captures", kHomeFiles},
+    {"Settings", "Display, GPS, behavior", kHomeSettings},
+    {"Status", "Device health & radios", kHomeStatus},
+    {"About", "Version & authorized use", kHomeAbout},
 };
 const int kHomeTileCount = sizeof(kHomeTiles) / sizeof(kHomeTiles[0]);
 // Card metrics shared with the other menus (see drawMenuCard).
@@ -1048,8 +1047,11 @@ void drawHome() {
   const int rows = min(kHomeTilesPerPage, kHomeTileCount - start);
   for (int row = 0; row < rows; ++row) {
     const HomeTile& tile = kHomeTiles[start + row];
+    // Resolve the border from the active theme at draw time. Storing kAccent
+    // or kBad in kHomeTiles would freeze the startup green/orange values.
+    const uint16_t tileColor = tile.action == kHomeAttacks ? kBad : kAccent;
     drawMenuCard(kHomeFirstY + row * kHomeRowPitch, tile.label, tile.detail,
-                 tile.color);
+                 tileColor);
   }
   // Standard paging: Prev on earlier pages, Next while more pages remain. The
   // firmware version fills the slot that has no page to move toward.
@@ -1071,6 +1073,14 @@ void drawBootScreen() {
 #elif defined(AWOK_HEADLESS)
   // Headless bridge: no splash.
 #else
+#ifdef AWOK_DUAL_C5_TOUCH
+  // Multi-Theme full-color 240x320 RGB565 Gaelic punk skull splash, centered.
+  display.fillScreen(ILI9341_BLACK);
+  display.drawRGBBitmap((kScreenWidth - kSkullSplashWidth) / 2,
+                        (kScreenHeight - kSkullSplashHeight) / 2,
+                        kSkullSplash, kSkullSplashWidth, kSkullSplashHeight);
+  display.present();  // setup() blocks on delay() next; show the splash now
+#else
   // XBM stores black source pixels as set bits. Painting those black over a
   // white canvas preserves the supplied white-on-black composition exactly.
   display.fillScreen(ILI9341_WHITE);
@@ -1080,6 +1090,7 @@ void drawBootScreen() {
                       (kScreenHeight - kBootScreenHeight) / 2, kBootScreenBitmap,
                       kBootScreenWidth, kBootScreenHeight, ILI9341_BLACK);
   display.present();  // setup() blocks on delay() next; show the splash now
+#endif
 #endif
 }
 
@@ -2781,6 +2792,7 @@ void setup() {
   initializeDisplayAndTouch();
   logMemory("after display init");
   loadDeviceSettings();
+  loadTouchCalibration();
   noteActivity();
   setBacklightLit(true);
 #ifndef AWOK_MINI_DISPLAY
@@ -2826,6 +2838,16 @@ void setup() {
   if (sdReady) lastSavedSdWriteOk = exportSavedNetworksToSd();
   drawHome();
   display.present();  // both boards buffer now; blit the first frame
+#if defined(AWOK_DUAL_C5_TOUCH)
+  // First boot (or after Factory Reset cleared awok_tcal): once the boot
+  // splash has finished normally and boot setup is complete, run the
+  // four-corner Touch Calibration automatically, then return to Home.
+  if (!touchCalHasSaved) {
+    Serial.println("[tcal] no saved calibration; starting first-boot calibration");
+    touchCalReturnHome = true;
+    startTouchCalibration();
+  }
+#endif
 #ifdef AWOK_HEADLESS
   bridgeBleBegin();  // orange bridge: run the BLE GATT server the phone connects
                      // to; commands dispatch locally or relay to the white chip.
@@ -2871,6 +2893,7 @@ void loop() {
   handleSerial();
   updateBacklightSleep();
   updateScreenTest();
+  updateTouchCalibration();
   updateWifiScan();
   updateWifiSignalMonitor();
   updateDeauthMonitor();

@@ -2,7 +2,25 @@
 
 Multi-theme restyle of [dagnazty/awokxdag](https://github.com/dagnazty/awokxdag) **v1.7.9** for the **AWOK Dual C5 Touch** (ESP32-C5, 240×320 portrait ILI9341).
 
-This repository keeps the upstream AWOKxDAG source, MIT license, and credit to **dag nazty**. The change is an on-device theme picker. The upstream README is preserved as [README-upstream.md](README-upstream.md).
+This repository keeps the upstream AWOKxDAG source, MIT license, and credit to **dag nazty**. The upstream README is preserved as [README-upstream.md](README-upstream.md).
+
+This repository contains three hardware-verified Dual C5 Touch builds:
+
+| Edition | Folder | Boot splash | Theme switcher |
+| --- | --- | --- | --- |
+| **Multi-Theme** | repository root | Gaelic punk skull, held **5000 ms**, brightened and enlarged | Yes, **Settings → Theme**, five themes |
+| **Standalone xTxIxSxM** | [`standalone-xTxIxSxM/`](standalone-xTxIxSxM/README.md) | Hooded possum, held **1800 ms** | No |
+| **Standalone HellzGate** | [`standalone-HellzGate/`](standalone-HellzGate/README.md) | Watermark-free HellzGate splash, held **5000 ms** | No |
+
+All three merged images flash at offset `0x0`. All three run first-boot automatic touch calibration.
+
+## First-boot automatic touch calibration
+
+On the first boot, or after a factory reset clears the saved calibration (`awok_tcal`), the firmware waits until the boot splash has finished and then starts the four-corner **Touch calibration** automatically. After the four corners are tapped, it returns to Home. Later boots reuse the saved calibration.
+
+To recalibrate manually:
+
+**Settings → Diagnostics → Touch calibration**
 
 ## Settings → Theme
 
@@ -11,15 +29,20 @@ Open **Settings**, then **Theme**. Tap a theme to apply it immediately. The choi
 | Theme | Look |
 | --- | --- |
 | `Green / Orange` | Default. Neon green `0x3FE2` and neon orange `0xFC60` on a pitch-black background. |
-| `Magenta / Cyan` | Style 1. Cyber magenta and electric cyan. |
-| `xTxIxSxM` | Style 2. Tactical crimson and ice cyan. |
+| `Magenta / Cyan` | Cyber magenta and electric cyan. |
+| `xTxIxSxM` | Blood red, ember, and bone white on black, matching the standalone xTxIxSxM palette. |
 | `Stock AxD` | Original AWOKxDAG palette. |
+| `Wired Hatters` | TWH purple `#7300E1` and neon green `#39FF14` on black, with pale lavender text. |
 
-The theme changes the shared UI colors (headers, cards, borders, Wardrive tiles, buttons, and status colors). Menu layout and touch targets stay the same as upstream, except the root Settings buttons are slightly shorter so the Theme row fits.
+The theme changes the shared UI colors, including the Home tile borders and accents, so the Home tiles follow the selected theme. Menu layout and touch targets stay the same as upstream, except the root Settings buttons are slightly shorter so the Theme row fits.
 
 ## Previews
 
-These are UI mockups of the Home menu and the Solo Wardrive dashboard. The compiled firmware applies the matching color palette; it does not add the mockup's decorative scanlines, corner ticks, or chevrons.
+The Multi-Theme boot splash is the text-free Gaelic punk skull. This build brightens it and scales it to 1.5× so the skull, mohawk, and raised hand fill more of the 240×320 panel. The splash is held for 5 seconds.
+
+![Brightened and enlarged Multi-Theme skull splash](previews/multitheme_splash_preview.png)
+
+The older theme mockups below show the Home menu and the Solo Wardrive dashboard. The compiled firmware applies the matching color palette; it does not add the mockup's decorative scanlines, corner ticks, or chevrons.
 
 ### Green / Orange (default)
 
@@ -33,6 +56,10 @@ These are UI mockups of the Home menu and the Solo Wardrive dashboard. The compi
 
 ![xTxIxSxM preview](previews/preview_awokxdag_reskin_v2.png)
 
+### Wired Hatters
+
+![Wired Hatters preview](previews/preview_awokxdag_wired_hatters.png)
+
 ## Firmware
 
 Merged image, flash at offset `0x0`:
@@ -40,7 +67,7 @@ Merged image, flash at offset `0x0`:
 [`firmware/AWOKxDAG_1.7.9_DualC5_Touch_MultiTheme_merged_0x0.bin`](firmware/AWOKxDAG_1.7.9_DualC5_Touch_MultiTheme_merged_0x0.bin)
 
 - Size: 8,388,608 bytes
-- SHA-256: `ee182d8fc131cdbca6aea9c7785de960ccf2bbb8ec858b6d35685670d3b805ec`
+- SHA-256: `37b109dc8c9f869ea4946df3bda0c7a23a31d7a8716d7241592afeb06eb18ae9`
 - Checksum file: [`firmware/SHA256SUMS.txt`](firmware/SHA256SUMS.txt)
 - Board: AWOK Dual C5 Touch, touch CS GPIO 3, SD CS GPIO 10
 - Build: `python3 scripts/build_firmware.py dual-c5-touch`
@@ -63,25 +90,36 @@ Flash offset is `0x0`. The merged image already contains the bootloader, partiti
 
 ## Verification status
 
-The binary passed header, partition, and string checks:
+The Multi-Theme binary passed header, partition, and string checks:
 
 - ESP32-C5 image magic `0xE9` and chip ID `0x17` at the bootloader (`0x2000`) and the app (`0x10000`)
 - Partition table at `0x8000`, `boot_app0` at `0xE000`
-- No partition overlaps
-- Theme names `Green / Orange`, `Magenta / Cyan`, `xTxIxSxM`, and `Stock AxD` are present in the image
+- Theme names `Green / Orange`, `Magenta / Cyan`, `xTxIxSxM`, `Stock AxD`, and `Wired Hatters` are present in the image
+- `Touch calibration` and the first-boot calibration log string are present in the image
 
-**This binary has not yet been tested on physical hardware.**
-
+The latest Multi-Theme, standalone xTxIxSxM, and standalone HellzGate builds include the four-corner touch calibration fix. The Multi-Theme `xTxIxSxM` theme uses the blood-red palette. All three were hardware-tested and confirmed good on December 27, 2026.
 
 ## Standalone xTxIxSxM Edition
 
-A separate locked edition lives in [`standalone-xTxIxSxM/`](standalone-xTxIxSxM/README.md). It keeps one splash-matched blood-red / ember / bone-white palette, shows the hooded possum boot splash, and brands the Home header `xTxIxSxM`. It has no Settings theme switcher.
+A separate locked edition lives in [`standalone-xTxIxSxM/`](standalone-xTxIxSxM/README.md). It keeps one splash-matched blood-red / ember / bone-white palette, shows the hooded possum boot splash for **1800 ms**, and brands the Home header `xTxIxSxM`. It has no Settings theme switcher. It includes first-boot automatic touch calibration.
 
 ![Standalone xTxIxSxM preview](standalone-xTxIxSxM/images/preview_awokxdag_xTxIxSxM.png)
 
 - Details: [`standalone-xTxIxSxM/README.md`](standalone-xTxIxSxM/README.md)
 - Firmware: [`standalone-xTxIxSxM/firmware/AWOKxDAG_1.7.9_DualC5_Touch_xTxIxSxM_merged_0x0.bin`](standalone-xTxIxSxM/firmware/AWOKxDAG_1.7.9_DualC5_Touch_xTxIxSxM_merged_0x0.bin)
-- SHA-256: `0bf05acbf351de3ba177d821285df84b034aa265863abe2f9c02c555c44cfe50`
+- SHA-256: `90d19fc2d3fb83f119980c94be970c284b533eba8dda77172a85b6bf62e03be1`
+- Flash offset: `0x0`
+
+## Standalone HellzGate Edition
+
+A separate locked edition lives in [`standalone-HellzGate/`](standalone-HellzGate/README.md). It uses a crimson and metallic silver-white / steel-gray palette on black, with no ice cyan. It shows the watermark-free HellzGate boot splash for **5000 ms** and brands the Home header `HellzGate`. It has no Settings theme switcher and does not use the xTxIxSxM branding. It includes first-boot automatic touch calibration.
+
+![Standalone HellzGate preview](previews/hellzgate_ui_preview.png)
+
+- Details: [`standalone-HellzGate/README.md`](standalone-HellzGate/README.md)
+- Firmware: [`standalone-HellzGate/firmware/AWOKxDAG_1.7.9_DualC5_Touch_HellzGate_merged_0x0.bin`](standalone-HellzGate/firmware/AWOKxDAG_1.7.9_DualC5_Touch_HellzGate_merged_0x0.bin)
+- SHA-256: `257d964bbc28f88390beef50e3953f5c62099c37562462626132e54a81fed778`
+- Flash offset: `0x0`
 
 ## Credit
 

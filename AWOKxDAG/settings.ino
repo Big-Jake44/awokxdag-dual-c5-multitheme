@@ -194,6 +194,7 @@ void loadDeviceSettings() {
 }
 
 void resetDeviceSettings() {
+  clearTouchCalibration();
   deviceSettingsDefaults(deviceSettings);
   applyUiTheme(deviceSettings.reserved[0]);
   gpsRawEcho = false;
@@ -364,12 +365,11 @@ void drawSettings() {
     drawSmallButton(8, 52, 224, 44, "GPS receiver diagnostics", kAccent);
     drawSmallButton(8, 104, 224, 44, "Raw NMEA: " + settingsValueLabel(5), kAccent);
     drawSmallButton(8, 156, 224, 44, "Screen / input test", kAccent);
-    display.setTextColor(kMuted, kBackground);
-    display.setCursor(scaleX(8), scaleY(224)); display.print("Raw GPS sentences go to USB Serial.");
+    drawSmallButton(8, 208, 224, 44, "Touch calibration", kAccent);
   } else if (settingsGroup == 5) {
     for (int i = 0; i < kThemeCount; ++i) {
       const bool selected = uiTheme == i;
-      drawSmallButton(8, 52 + i * 52, 224, 44,
+      drawSmallButton(8, 46 + i * 44, 224, 40,
                       String(selected ? "> " : "") + uiThemeName(i),
                       selected ? kGood : kAccent);
     }
@@ -427,7 +427,7 @@ void handleSettingsTouch(int x, int y) {
   }
   if (settingsGroup == 5) {
     for (int i = 0; i < kThemeCount; ++i) {
-      if (settingsHit(x, y, 8, 52 + i * 52, 224, 44)) {
+      if (settingsHit(x, y, 8, 46 + i * 44, 224, 40)) {
         deviceSettings.reserved[0] = static_cast<uint8_t>(i);
         applyUiTheme(static_cast<uint8_t>(i));
         const bool saved = saveDeviceSettings();
@@ -454,6 +454,7 @@ void handleSettingsTouch(int x, int y) {
     if (settingsHit(x, y, 8, 52, 224, 44)) { gpsDiagnosticsFromSettings = true; drawGpsDiagnostics(); }
     else if (settingsHit(x, y, 8, 104, 224, 44)) beginSettingsEdit(5);
     else if (settingsHit(x, y, 8, 156, 224, 44)) startScreenTest();
+    else if (settingsHit(x, y, 8, 208, 224, 44)) { touchCalReturnHome = false; startTouchCalibration(); }
   }
 }
 

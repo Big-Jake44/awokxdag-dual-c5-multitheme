@@ -25,6 +25,7 @@
 #include <esp_system.h>
 #include <esp_heap_caps.h>
 #include "tool_memory.h"
+#include "touch_cal_math.h"
 #include <nvs.h>
 #include <WebServer.h>
 #include <DNSServer.h>
@@ -564,7 +565,8 @@ enum class View {
   kSpectrogram,
   kWifi6Intel,
   kDeauthForensics,
-  kApDoppelganger
+  kApDoppelganger,
+  kTouchCal
 };
 
 // ---- Link Mode (ESP-NOW pairing of two AxD units) -----------------------
@@ -1091,3 +1093,11 @@ struct NetSummary {
   uint32_t ip = 0, mask = 0, checked = 0, timeouts = 0, refused = 0, errors = 0;
   bool limited = false, subnetLimited = false, hostsLimited = false;
 };
+
+extern int touchCalXMin;
+extern int touchCalXMax;
+extern int touchCalYMin;
+extern int touchCalYMax;
+extern bool touchCalSwapAxes;
+extern bool touchCalHasSaved;
+extern bool touchCalReturnHome;

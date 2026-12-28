@@ -25,6 +25,7 @@
 #include <esp_system.h>
 #include <esp_heap_caps.h>
 #include "tool_memory.h"
+#include "touch_cal_math.h"
 #include <nvs.h>
 #include <WebServer.h>
 #include <DNSServer.h>
@@ -87,6 +88,7 @@ bool radiosCoexist = true;
 #include "touch_display.h"     // buffered ILI9341 wrapper (kills refresh flicker)
 #endif
 #include "boot_screen_data.h"  // 240x320 splash (Touch; centered on Pancake); unused on the Mini
+#include "skull_splash.h"  // Multi-Theme 240x320 RGB565 Gaelic punk skull splash
 #endif
 
 // The UI is authored in a 240x320 design grid. On boards whose panel matches
@@ -126,7 +128,7 @@ static_assert(kMaxBleResults > 0 && kMaxBleResults < 255, "Invalid BLE result li
 constexpr int kVisibleRows = 10;
 constexpr int kMaxSaved = 10;
 constexpr uint32_t kBleScanMs = 5000;
-constexpr uint32_t kBootScreenMs = 1800;
+constexpr uint32_t kBootScreenMs = 5000;  // Multi-Theme skull splash held 5 seconds
 constexpr uint32_t kSdClockHz = 10000000;
 constexpr char kSdDirectory[] = "/awokxdag";
 constexpr char kFirmwareAuditCsvPath[] = "/awokxdag/firmware_audit.csv";
@@ -484,7 +486,7 @@ struct AdvancedBleFingerprint {
 };
 
 // Runtime palette. Defaults are Neon Green / Neon Orange.
-// Settings > Theme switches among the four palettes and stores the choice in NVS.
+// Settings > Theme switches among the five palettes and stores the choice in NVS.
 uint16_t kBackground = 0x0000;
 uint16_t kForeground = ILI9341_WHITE;
 uint16_t kPanel = 0x0841;
@@ -498,7 +500,8 @@ constexpr uint8_t kThemeGreenOrange = 0;
 constexpr uint8_t kThemeMagentaCyan = 1;
 constexpr uint8_t kThemeCrimsonCyan = 2;
 constexpr uint8_t kThemeStock = 3;
-constexpr uint8_t kThemeCount = 4;
+constexpr uint8_t kThemeWiredHatters = 4;
+constexpr uint8_t kThemeCount = 5;
 uint8_t uiTheme = kThemeGreenOrange;
 
 inline const char* uiThemeName(uint8_t theme) {
@@ -506,6 +509,7 @@ inline const char* uiThemeName(uint8_t theme) {
     case kThemeMagentaCyan: return "Magenta / Cyan";
     case kThemeCrimsonCyan: return "xTxIxSxM";
     case kThemeStock: return "Stock AxD";
+    case kThemeWiredHatters: return "Wired Hatters";
     default: return "Green / Orange";
   }
 }
@@ -523,13 +527,24 @@ inline void applyUiTheme(uint8_t theme) {
     kWarn = 0xFFE0;
     kBad = 0xF95A;      // cyber magenta
   } else if (theme == kThemeCrimsonCyan) {
-    kBackground = 0x0021;
-    kPanel = 0x0841;
-    kAccent = 0xBDBF;   // ice cyan
-    kMuted = 0x9D35;
-    kGood = 0x7FED;
-    kWarn = 0xFC60;
-    kBad = 0xF929;      // tactical crimson
+    // xTxIxSxM: exact standalone xTxIxSxM blood-red palette.
+    kBackground = 0x0000;   // pitch black
+    kForeground = 0xEF1A;   // bone white
+    kPanel = 0x0841;        // charcoal / obsidian #08080A
+    kAccent = 0xE903;       // neon blood red #EF2018
+    kMuted = 0xB5B7;        // cool silver-gray
+    kGood = 0xEF1A;         // bone white status
+    kWarn = 0xD206;         // ember / ruby #D64131
+    kBad = 0xD206;          // deep ruby secondary
+  } else if (theme == kThemeWiredHatters) {
+    kBackground = 0x0000;   // pure black
+    kPanel = 0x1044;       // midnight violet #140B22
+    kForeground = 0xDDBF;  // pale lavender #D8B4FE
+    kAccent = 0x701C;      // TWH Purple #7300E1
+    kMuted = 0xCE5B;       // bone silver #CFC9D9
+    kGood = 0x3FE2;        // neon green #39FF14
+    kWarn = 0xAABE;        // vivid orchid #A855F7
+    kBad = 0xAABE;
   } else if (theme == kThemeStock) {
     kBackground = ILI9341_BLACK;
     kPanel = 0x1082;
@@ -618,7 +633,8 @@ enum class View {
   kSpectrogram,
   kWifi6Intel,
   kDeauthForensics,
-  kApDoppelganger
+  kApDoppelganger,
+  kTouchCal
 };
 
 // ---- Link Mode (ESP-NOW pairing of two AxD units) -----------------------
@@ -1145,3 +1161,11 @@ struct NetSummary {
   uint32_t ip = 0, mask = 0, checked = 0, timeouts = 0, refused = 0, errors = 0;
   bool limited = false, subnetLimited = false, hostsLimited = false;
 };
+
+extern int touchCalXMin;
+extern int touchCalXMax;
+extern int touchCalYMin;
+extern int touchCalYMax;
+extern bool touchCalSwapAxes;
+extern bool touchCalHasSaved;
+extern bool touchCalReturnHome;

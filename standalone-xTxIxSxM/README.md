@@ -4,18 +4,25 @@ Standalone AWOKxDAG **1.7.9** firmware for the **AWOK Dual C5 Touch** (ESP32-C5,
 
 This edition is locked to one look. It does **not** include the Settings theme switcher and does not include the other Multi-Theme palettes.
 
-On-screen branding uses the exact name `xTxIxSxM` (lowercase `x`, capital `T`, lowercase `x`, capital `I`, lowercase `x`, capital `S`, lowercase `x`, capital `M`) on the Home header, the About screen, and the screen test.
+On-screen branding uses the exact name `xTxIxSxM` (lowercase `x`, capital `T`, lowercase `x`, capital `I`, lowercase `x`, capital `S`, lowercase `x`, capital `M`) on the Home header, the About screen, and the screen test. Plain `TISM` / `tism` is not used as UI branding.
 
 ## What's different from the Multi-Theme edition
 
 | | Multi-Theme edition | Standalone `xTxIxSxM` edition |
 | --- | --- | --- |
-| Themes | Four themes, switchable in **Settings → Theme** | One locked palette |
+| Themes | Five themes, switchable in **Settings → Theme** | One locked palette |
 | Default look | `Green / Orange` | Blood red, ember, bone white, and silver gray, matched to the possum splash |
-| Boot splash | Upstream AWOKxDAG splash | Cleaned 240×320 hooded possum splash |
+| Boot splash | Gaelic punk skull, held 5000 ms | Cleaned 240×320 hooded possum splash, held **1800 ms** |
 | Home header | `AxD` | `xTxIxSxM` |
+| Touch calibration | First-boot automatic calibration | First-boot automatic calibration |
 
-The Multi-Theme files at the repository root are unchanged.
+## First-boot automatic touch calibration
+
+On the first boot, or after a factory reset clears the saved calibration (`awok_tcal`), the firmware waits until the boot splash has finished and then starts the four-corner **Touch calibration** automatically. After the four corners are tapped, it returns to Home. Later boots reuse the saved calibration.
+
+To recalibrate manually:
+
+**Settings → Diagnostics → Touch calibration**
 
 ## Palette
 
@@ -34,7 +41,7 @@ Left: the 240×320 RGB565 possum boot splash. Right: the Home screen with the `x
 
 ![xTxIxSxM splash](images/xTxIxSxM_splash_240x320.png)
 
-The splash artwork itself still shows the dripping **TISM** lettering inside the red ring. That image was left unchanged. The surrounding chat text outside the ring was removed.
+The splash artwork itself still shows the dripping **TISM** lettering inside the red ring. That image was left unchanged. The surrounding chat text outside the ring was removed. The firmware UI branding is `xTxIxSxM`.
 
 ## Hardware
 
@@ -54,7 +61,7 @@ Merged image, flash at offset `0x0`:
 [`firmware/AWOKxDAG_1.7.9_DualC5_Touch_xTxIxSxM_merged_0x0.bin`](firmware/AWOKxDAG_1.7.9_DualC5_Touch_xTxIxSxM_merged_0x0.bin)
 
 - Size: 8,388,608 bytes
-- SHA-256: `0bf05acbf351de3ba177d821285df84b034aa265863abe2f9c02c555c44cfe50`
+- SHA-256: `90d19fc2d3fb83f119980c94be970c284b533eba8dda77172a85b6bf62e03be1`
 - Checksum file: [`firmware/SHA256SUMS.txt`](firmware/SHA256SUMS.txt)
 
 Verify the download:
@@ -77,12 +84,11 @@ Flash offset is `0x0`. The merged image already contains the bootloader, partiti
 
 - ESP32-C5 image magic `0xE9` and chip ID `0x0017` at the bootloader (`0x2000`) and the app (`0x10000`)
 - Partition table at `0x8000`, `boot_app0` at `0xE000`
-- No partition overlaps
-- The 153,600-byte possum splash is present in the app
+- The possum splash is present in the app
 - The `xTxIxSxM` branding string is present in the app
-- Sketch build: 0 errors and 0 warnings
+- `Touch calibration` is present in the app
 
-The earlier standalone build, before the header was renamed from `TISM` to `xTxIxSxM`, was flashed on a physical AWOK Dual C5 Touch and booted, and the possum splash displayed. **This `xTxIxSxM` header rebuild has not itself been retested on hardware.**
+This standalone xTxIxSxM auto-calibration build was hardware-tested and confirmed good on December 27, 2026.
 
 ## Source
 

@@ -2778,6 +2778,7 @@ void setup() {
   initializeDisplayAndTouch();
   logMemory("after display init");
   loadDeviceSettings();
+  loadTouchCalibration();
   noteActivity();
   setBacklightLit(true);
 #ifndef AWOK_MINI_DISPLAY
@@ -2823,6 +2824,16 @@ void setup() {
   if (sdReady) lastSavedSdWriteOk = exportSavedNetworksToSd();
   drawHome();
   display.present();  // both boards buffer now; blit the first frame
+#if defined(AWOK_DUAL_C5_TOUCH)
+  // First boot (or after Factory Reset cleared awok_tcal): once the boot
+  // splash has finished normally and boot setup is complete, run the
+  // four-corner Touch Calibration automatically, then return to Home.
+  if (!touchCalHasSaved) {
+    Serial.println("[tcal] no saved calibration; starting first-boot calibration");
+    touchCalReturnHome = true;
+    startTouchCalibration();
+  }
+#endif
 #ifdef AWOK_HEADLESS
   bridgeBleBegin();  // orange bridge: run the BLE GATT server the phone connects
                      // to; commands dispatch locally or relay to the white chip.
@@ -2868,6 +2879,7 @@ void loop() {
   handleSerial();
   updateBacklightSleep();
   updateScreenTest();
+  updateTouchCalibration();
   updateWifiScan();
   updateWifiSignalMonitor();
   updateDeauthMonitor();

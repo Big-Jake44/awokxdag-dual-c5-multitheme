@@ -390,6 +390,6 @@ constexpr int kYMax = 3449;
 constexpr int kPressureMin = 400;
 #else
 // Accept lighter taps while staying above the XPT2046's idle/noise floor.
-constexpr int kPressureMin = 250;
+constexpr int kPressureMin = 180;
 #endif
 }  // namespace AwokTouchCalibration

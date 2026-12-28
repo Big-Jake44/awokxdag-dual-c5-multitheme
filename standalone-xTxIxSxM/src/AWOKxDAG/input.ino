@@ -48,19 +48,16 @@ bool readTouch(int& screenX, int& screenY) {
   if (point.z < AwokTouchCalibration::kPressureMin) return false;
 #ifdef AWOK_CYD_NATIVE_320X240
   // Match the 2.8-inch boards' portrait menu turn on the 320x240 panel.
-  screenX = constrain(map(point.y, AwokTouchCalibration::kYMin,
-                          AwokTouchCalibration::kYMax, 0, kScreenWidth - 1),
+  screenX = constrain(map(point.y, touchCalYMin,
+                          touchCalYMax, 0, kScreenWidth - 1),
                       0, kScreenWidth - 1);
-  screenY = constrain(map(point.x, AwokTouchCalibration::kXMin,
-                          AwokTouchCalibration::kXMax, kScreenHeight - 1, 0),
+  screenY = constrain(map(point.x, touchCalXMin,
+                          touchCalXMax, kScreenHeight - 1, 0),
                       0, kScreenHeight - 1);
 #else
-  screenX = constrain(map(point.x, AwokTouchCalibration::kXMin,
-                          AwokTouchCalibration::kXMax, 0, kScreenWidth - 1),
-                      0, kScreenWidth - 1);
-  screenY = constrain(map(point.y, AwokTouchCalibration::kYMin,
-                          AwokTouchCalibration::kYMax, 0, kScreenHeight - 1),
-                      0, kScreenHeight - 1);
+  touchCalMapPoint(point.x, point.y, touchCalXMin, touchCalXMax,
+                   touchCalYMin, touchCalYMax, touchCalSwapAxes,
+                   kScreenWidth, kScreenHeight, screenX, screenY);
 #endif
   return true;
 #endif
@@ -131,6 +128,7 @@ void dispatchTouch(int x, int y);
 
 void handleTouch() {
   if (scanInProgress) return;
+  if (currentView == View::kTouchCal) return;
   int x = 0;
   int y = 0;
 #ifdef AWOK_MINI_DISPLAY

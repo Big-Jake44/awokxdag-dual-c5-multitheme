@@ -190,6 +190,7 @@ void loadDeviceSettings() {
 }
 
 void resetDeviceSettings() {
+  clearTouchCalibration();
   deviceSettingsDefaults(deviceSettings);
   gpsRawEcho = false;
   attackConfirmLabel[0] = 0;
@@ -358,8 +359,7 @@ void drawSettings() {
     drawSmallButton(8, 52, 224, 44, "GPS receiver diagnostics", kAccent);
     drawSmallButton(8, 104, 224, 44, "Raw NMEA: " + settingsValueLabel(5), kAccent);
     drawSmallButton(8, 156, 224, 44, "Screen / input test", kAccent);
-    display.setTextColor(kMuted, kBackground);
-    display.setCursor(scaleX(8), scaleY(224)); display.print("Raw GPS sentences go to USB Serial.");
+    drawSmallButton(8, 208, 224, 44, "Touch calibration", kAccent);
   }
   display.setTextSize(1); display.setTextColor(lastSettingsWriteOk ? kMuted : kWarn, kBackground);
   display.setCursor(scaleX(8), scaleY(268)); display.print(clipped(settingsNotice, 37));
@@ -425,6 +425,7 @@ void handleSettingsTouch(int x, int y) {
     if (settingsHit(x, y, 8, 52, 224, 44)) { gpsDiagnosticsFromSettings = true; drawGpsDiagnostics(); }
     else if (settingsHit(x, y, 8, 104, 224, 44)) beginSettingsEdit(5);
     else if (settingsHit(x, y, 8, 156, 224, 44)) startScreenTest();
+    else if (settingsHit(x, y, 8, 208, 224, 44)) { touchCalReturnHome = false; startTouchCalibration(); }
   }
 }
 
