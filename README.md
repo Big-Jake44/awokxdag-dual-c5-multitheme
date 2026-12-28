@@ -4,15 +4,16 @@ Multi-theme restyle of [dagnazty/awokxdag](https://github.com/dagnazty/awokxdag)
 
 This repository keeps the upstream AWOKxDAG source, MIT license, and credit to **dag nazty**. The upstream README is preserved as [README-upstream.md](README-upstream.md).
 
-This repository contains three hardware-verified Dual C5 Touch builds:
+This repository contains three hardware-verified Dual C5 Touch builds, plus the standalone Ghost Bear edition:
 
 | Edition | Folder | Boot splash | Theme switcher |
 | --- | --- | --- | --- |
 | **Multi-Theme** | repository root | Gaelic punk skull, held **5000 ms**, brightened and enlarged | Yes, **Settings → Theme**, five themes |
 | **Standalone xTxIxSxM** | [`standalone-xTxIxSxM/`](standalone-xTxIxSxM/README.md) | Hooded possum, held **1800 ms** | No |
 | **Standalone HellzGate** | [`standalone-HellzGate/`](standalone-HellzGate/README.md) | Watermark-free HellzGate splash, held **5000 ms** | No |
+| **Standalone Ghost Bear** | [`standalone-GhostBear/`](standalone-GhostBear/README.md) | Ghost Bear splash (Ghostbear wordmark, hooded polar bear, `AWOKxDAG`), held **5000 ms** | No |
 
-All three merged images flash at offset `0x0`. All three run first-boot automatic touch calibration.
+All four merged images flash at offset `0x0`. All four run first-boot automatic touch calibration.
 
 ## First-boot automatic touch calibration
 
@@ -120,6 +121,18 @@ A separate locked edition lives in [`standalone-HellzGate/`](standalone-HellzGat
 - Firmware: [`standalone-HellzGate/firmware/AWOKxDAG_1.7.9_DualC5_Touch_HellzGate_merged_0x0.bin`](standalone-HellzGate/firmware/AWOKxDAG_1.7.9_DualC5_Touch_HellzGate_merged_0x0.bin)
 - SHA-256: `257d964bbc28f88390beef50e3953f5c62099c37562462626132e54a81fed778`
 - Flash offset: `0x0`
+
+## Standalone Ghost Bear Edition
+
+A separate locked edition lives in [`standalone-GhostBear/`](standalone-GhostBear/README.md). It is the standalone HellzGate edition with the Ghost Bear boot splash and `Ghost Bear` branding. It uses the same crimson and metallic silver-white / steel-gray palette on black, with no ice cyan. The boot splash shows the white Ghostbear wordmark at the top, the hooded polar bear emblem centered on pure black, and `AWOKxDAG` in crimson across the bottom, held for **5000 ms**. The Home header reads `Ghost Bear`. It has no Settings theme switcher. It includes first-boot automatic touch calibration.
+
+![Standalone Ghost Bear preview](previews/ghostbear_ui_preview.png)
+
+- Details: [`standalone-GhostBear/README.md`](standalone-GhostBear/README.md)
+- Firmware: [`standalone-GhostBear/firmware/AWOKxDAG_1.7.9_DualC5_Touch_GhostBear_merged_0x0.bin`](standalone-GhostBear/firmware/AWOKxDAG_1.7.9_DualC5_Touch_GhostBear_merged_0x0.bin)
+- SHA-256: `07725e422af104f45103b9f6e9be632a1ef9e1ec549a993002c05d8e5a67eb56`
+- Flash offset: `0x0`
+- Status: compiled and image-checked; not yet hardware-tested
 
 ## Credit
 
