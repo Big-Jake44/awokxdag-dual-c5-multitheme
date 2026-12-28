@@ -289,7 +289,11 @@ void updateTouchCalibration() {
 #else
   const bool down = touch.touched();
   TS_Point point = touch.getPoint();
-  const bool pressed = down && point.z >= AwokTouchCalibration::kPressureMin;
+  // Ignore rail readings (0 / 4095) from idle or SPI glitches; real presses
+  // on this panel stay well inside 32..4063.
+  const bool rail = point.x <= 32 || point.x >= 4063 ||
+                    point.y <= 32 || point.y >= 4063;
+  const bool pressed = down && point.z >= AwokTouchCalibration::kPressureMin && !rail;
 
   if (touchCalAwaitRelease) {
     if (!touchCalReleasedLongEnough(pressed, now)) return;

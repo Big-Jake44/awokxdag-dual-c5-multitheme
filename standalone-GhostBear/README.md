@@ -64,7 +64,7 @@ Merged image, flash at offset `0x0`:
 [`firmware/AWOKxDAG_1.7.9_DualC5_Touch_GhostBear_merged_0x0.bin`](firmware/AWOKxDAG_1.7.9_DualC5_Touch_GhostBear_merged_0x0.bin)
 
 - Size: 8,388,608 bytes
-- SHA-256: `07725e422af104f45103b9f6e9be632a1ef9e1ec549a993002c05d8e5a67eb56`
+- SHA-256: `f69bfd762394a5c7b867615bb3ebc84f7756a6cac069f1a0e56218f3aaef1211`
 - Checksum file: [`firmware/SHA256SUMS.txt`](firmware/SHA256SUMS.txt)
 
 Verify the download:

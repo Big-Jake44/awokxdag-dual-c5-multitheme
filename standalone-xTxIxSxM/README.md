@@ -61,7 +61,7 @@ Merged image, flash at offset `0x0`:
 [`firmware/AWOKxDAG_1.7.9_DualC5_Touch_xTxIxSxM_merged_0x0.bin`](firmware/AWOKxDAG_1.7.9_DualC5_Touch_xTxIxSxM_merged_0x0.bin)
 
 - Size: 8,388,608 bytes
-- SHA-256: `90d19fc2d3fb83f119980c94be970c284b533eba8dda77172a85b6bf62e03be1`
+- SHA-256: `fa0ee5917240677a3dc4edd3a1a1919a295a1a45922b8c524463de4b2c1f1d6b`
 - Checksum file: [`firmware/SHA256SUMS.txt`](firmware/SHA256SUMS.txt)
 
 Verify the download:

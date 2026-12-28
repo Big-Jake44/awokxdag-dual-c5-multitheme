@@ -1,1 +1,1 @@
-07725e422af104f45103b9f6e9be632a1ef9e1ec549a993002c05d8e5a67eb56  AWOKxDAG_1.7.9_DualC5_Touch_GhostBear_merged_0x0.bin
+f69bfd762394a5c7b867615bb3ebc84f7756a6cac069f1a0e56218f3aaef1211  AWOKxDAG_1.7.9_DualC5_Touch_GhostBear_merged_0x0.bin

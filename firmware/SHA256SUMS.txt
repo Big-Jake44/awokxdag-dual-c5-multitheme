@@ -1,1 +1,1 @@
-37b109dc8c9f869ea4946df3bda0c7a23a31d7a8716d7241592afeb06eb18ae9  AWOKxDAG_1.7.9_DualC5_Touch_MultiTheme_merged_0x0.bin
+b6da739cf3e6cee811e7a1f8fbe12346d716a9a2cc12f20d3130169e33f427af  AWOKxDAG_1.7.9_DualC5_Touch_MultiTheme_merged_0x0.bin

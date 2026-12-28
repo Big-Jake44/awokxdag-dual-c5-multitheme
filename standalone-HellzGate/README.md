@@ -60,7 +60,7 @@ Merged image, flash at offset `0x0`:
 [`firmware/AWOKxDAG_1.7.9_DualC5_Touch_HellzGate_merged_0x0.bin`](firmware/AWOKxDAG_1.7.9_DualC5_Touch_HellzGate_merged_0x0.bin)
 
 - Size: 8,388,608 bytes
-- SHA-256: `257d964bbc28f88390beef50e3953f5c62099c37562462626132e54a81fed778`
+- SHA-256: `e5b52d671d22e28d688f349dc6135e3f000d7795565d33a771ba8ea82d5cc2bc`
 - Checksum file: [`firmware/SHA256SUMS.txt`](firmware/SHA256SUMS.txt)
 
 Verify the download:

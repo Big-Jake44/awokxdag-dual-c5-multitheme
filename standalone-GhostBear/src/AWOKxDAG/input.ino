@@ -43,19 +43,32 @@ bool readTouch(int& screenX, int& screenY) {
                       kDesignHeight - 1);
   return true;
 #else
+  // Phantom-touch filter: a real press must be seen in two consecutive
+  // samples 8 ms apart, both above the pressure floor, both strictly inside
+  // the XPT2046 rail range (idle/SPI glitches read 0 or 4095 and clamp to the
+  // bottom-right corner), and both landing within 120 raw counts.
   if (!touch.touched()) return false;
-  TS_Point point = touch.getPoint();
-  if (point.z < AwokTouchCalibration::kPressureMin) return false;
+  const TS_Point p1 = touch.getPoint();
+  if (p1.z < AwokTouchCalibration::kPressureMin) return false;
+  if (p1.x <= 32 || p1.x >= 4063 || p1.y <= 32 || p1.y >= 4063) return false;
+  delay(8);
+  if (!touch.touched()) return false;
+  const TS_Point p2 = touch.getPoint();
+  if (p2.z < AwokTouchCalibration::kPressureMin) return false;
+  if (p2.x <= 32 || p2.x >= 4063 || p2.y <= 32 || p2.y >= 4063) return false;
+  if (abs(p1.x - p2.x) > 120 || abs(p1.y - p2.y) > 120) return false;
+  const int rawX = (p1.x + p2.x) / 2;
+  const int rawY = (p1.y + p2.y) / 2;
 #ifdef AWOK_CYD_NATIVE_320X240
   // Match the 2.8-inch boards' portrait menu turn on the 320x240 panel.
-  screenX = constrain(map(point.y, touchCalYMin,
+  screenX = constrain(map(rawY, touchCalYMin,
                           touchCalYMax, 0, kScreenWidth - 1),
                       0, kScreenWidth - 1);
-  screenY = constrain(map(point.x, touchCalXMin,
+  screenY = constrain(map(rawX, touchCalXMin,
                           touchCalXMax, kScreenHeight - 1, 0),
                       0, kScreenHeight - 1);
 #else
-  touchCalMapPoint(point.x, point.y, touchCalXMin, touchCalXMax,
+  touchCalMapPoint(rawX, rawY, touchCalXMin, touchCalXMax,
                    touchCalYMin, touchCalYMax, touchCalSwapAxes,
                    kScreenWidth, kScreenHeight, screenX, screenY);
 #endif

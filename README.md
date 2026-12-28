@@ -68,7 +68,7 @@ Merged image, flash at offset `0x0`:
 [`firmware/AWOKxDAG_1.7.9_DualC5_Touch_MultiTheme_merged_0x0.bin`](firmware/AWOKxDAG_1.7.9_DualC5_Touch_MultiTheme_merged_0x0.bin)
 
 - Size: 8,388,608 bytes
-- SHA-256: `37b109dc8c9f869ea4946df3bda0c7a23a31d7a8716d7241592afeb06eb18ae9`
+- SHA-256: `b6da739cf3e6cee811e7a1f8fbe12346d716a9a2cc12f20d3130169e33f427af`
 - Checksum file: [`firmware/SHA256SUMS.txt`](firmware/SHA256SUMS.txt)
 - Board: AWOK Dual C5 Touch, touch CS GPIO 3, SD CS GPIO 10
 - Build: `python3 scripts/build_firmware.py dual-c5-touch`
@@ -108,7 +108,7 @@ A separate locked edition lives in [`standalone-xTxIxSxM/`](standalone-xTxIxSxM/
 
 - Details: [`standalone-xTxIxSxM/README.md`](standalone-xTxIxSxM/README.md)
 - Firmware: [`standalone-xTxIxSxM/firmware/AWOKxDAG_1.7.9_DualC5_Touch_xTxIxSxM_merged_0x0.bin`](standalone-xTxIxSxM/firmware/AWOKxDAG_1.7.9_DualC5_Touch_xTxIxSxM_merged_0x0.bin)
-- SHA-256: `90d19fc2d3fb83f119980c94be970c284b533eba8dda77172a85b6bf62e03be1`
+- SHA-256: `fa0ee5917240677a3dc4edd3a1a1919a295a1a45922b8c524463de4b2c1f1d6b`
 - Flash offset: `0x0`
 
 ## Standalone HellzGate Edition
@@ -119,7 +119,7 @@ A separate locked edition lives in [`standalone-HellzGate/`](standalone-HellzGat
 
 - Details: [`standalone-HellzGate/README.md`](standalone-HellzGate/README.md)
 - Firmware: [`standalone-HellzGate/firmware/AWOKxDAG_1.7.9_DualC5_Touch_HellzGate_merged_0x0.bin`](standalone-HellzGate/firmware/AWOKxDAG_1.7.9_DualC5_Touch_HellzGate_merged_0x0.bin)
-- SHA-256: `257d964bbc28f88390beef50e3953f5c62099c37562462626132e54a81fed778`
+- SHA-256: `e5b52d671d22e28d688f349dc6135e3f000d7795565d33a771ba8ea82d5cc2bc`
 - Flash offset: `0x0`
 
 ## Standalone Ghost Bear Edition
@@ -130,7 +130,7 @@ A separate locked edition lives in [`standalone-GhostBear/`](standalone-GhostBea
 
 - Details: [`standalone-GhostBear/README.md`](standalone-GhostBear/README.md)
 - Firmware: [`standalone-GhostBear/firmware/AWOKxDAG_1.7.9_DualC5_Touch_GhostBear_merged_0x0.bin`](standalone-GhostBear/firmware/AWOKxDAG_1.7.9_DualC5_Touch_GhostBear_merged_0x0.bin)
-- SHA-256: `07725e422af104f45103b9f6e9be632a1ef9e1ec549a993002c05d8e5a67eb56`
+- SHA-256: `f69bfd762394a5c7b867615bb3ebc84f7756a6cac069f1a0e56218f3aaef1211`
 - Flash offset: `0x0`
 - Status: compiled and image-checked; not yet hardware-tested
 

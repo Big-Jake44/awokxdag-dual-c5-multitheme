@@ -1,1 +1,1 @@
-257d964bbc28f88390beef50e3953f5c62099c37562462626132e54a81fed778  AWOKxDAG_1.7.9_DualC5_Touch_HellzGate_merged_0x0.bin
+e5b52d671d22e28d688f349dc6135e3f000d7795565d33a771ba8ea82d5cc2bc  AWOKxDAG_1.7.9_DualC5_Touch_HellzGate_merged_0x0.bin

@@ -337,6 +337,7 @@ void drawSettings() {
     drawSmallButton(8, 52, 224, 44, "Screen sleep: " + settingsValueLabel(0), kAccent);
     drawSmallButton(8, 104, 224, 44, "Brightness: " + settingsValueLabel(1), kAccent);
     drawSmallButton(8, 156, 224, 44, "Boot splash: " + settingsValueLabel(3), kAccent);
+    drawSmallButton(8, 208, 224, 44, "Touch Calibration", kAccent);
 #endif
   } else if (settingsGroup == 2) {
     drawSmallButton(8, 52, 224, 44, "GPS baud: " + settingsValueLabel(2), kAccent);
@@ -416,6 +417,7 @@ void handleSettingsTouch(int x, int y) {
     if (settingsHit(x, y, 8, 52, 224, 44)) beginSettingsEdit(0);
     else if (settingsHit(x, y, 8, 104, 224, 44)) beginSettingsEdit(1);
     else if (settingsHit(x, y, 8, 156, 224, 44)) beginSettingsEdit(3);
+    else if (settingsHit(x, y, 8, 208, 224, 44)) { touchCalReturnHome = false; startTouchCalibration(); }
 #endif
   } else if (settingsGroup == 2) {
     if (settingsHit(x, y, 8, 52, 224, 44)) beginSettingsEdit(2);

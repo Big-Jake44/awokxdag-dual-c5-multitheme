@@ -389,7 +389,8 @@ constexpr int kYMax = 3449;
 // Working-hardware reports place this panel's reliable Z1 threshold at 400.
 constexpr int kPressureMin = 400;
 #else
-// Accept lighter taps while staying above the XPT2046's idle/noise floor.
-constexpr int kPressureMin = 180;
+// Lowered from 300 to 240 after hardware testing found 300 too heavy;
+// rail rejection and the two-sample filter still screen out idle/SPI noise.
+constexpr int kPressureMin = 240;
 #endif
 }  // namespace AwokTouchCalibration
